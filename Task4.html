@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SonicFlow Music Player | CodeAlpha Task 4</title>
+    <link rel="stylesheet" href="Task4.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<base target="_blank">
+</head>
+<body>
+    <div class="app">
+        <!-- Sidebar / Playlist -->
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <div class="logo">
+                    <i class="fas fa-music"></i>
+                    <span>SonicFlow</span>
+                </div>
+                <button class="sidebar-close" id="sidebarClose">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+
+            <div class="playlist-section">
+                <h3>Playlist</h3>
+                <ul class="playlist" id="playlist">
+                    <!-- Playlist items injected by JS -->
+                </ul>
+            </div>
+
+            <div class="upload-section">
+                <label for="fileUpload" class="upload-btn">
+                    <i class="fas fa-plus"></i> Add Your Music
+                </label>
+                <input type="file" id="fileUpload" accept="audio/*" multiple hidden>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Top Bar -->
+            <div class="top-bar">
+                <button class="menu-toggle" id="menuToggle">
+                    <i class="fas fa-bars"></i>
+                </button>
+                <h2 class="page-title">Now Playing</h2>
+                <div class="visualizer-toggle">
+                    <i class="fas fa-wave-square"></i>
+                </div>
+            </div>
+
+            <!-- Player Card -->
+            <div class="player-card">
+                <!-- Album Art -->
+                <div class="album-art">
+                    <div class="album-art-inner" id="albumArt">
+                        <img src="https://picsum.photos/id/453/400/400" alt="Album Art" id="albumArtImg">
+                        <div class="album-art-overlay">
+                            <div class="playing-indicator" id="playingIndicator">
+                                <span></span><span></span><span></span><span></span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="album-art-glow"></div>
+                </div>
+
+                <!-- Song Info -->
+                <div class="song-info">
+                    <h1 class="song-title" id="songTitle">Midnight Dreams</h1>
+                    <p class="song-artist" id="songArtist">Luna Echo</p>
+                    <div class="song-meta">
+                        <span id="currentTime">0:00</span>
+                        <span id="duration">3:45</span>
+                    </div>
+                </div>
+
+                <!-- Progress Bar -->
+                <div class="progress-container">
+                    <div class="progress-bar" id="progressBar">
+                        <div class="progress-fill" id="progressFill">
+                            <div class="progress-handle"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Controls -->
+                <div class="controls">
+                    <button class="control-btn shuffle" id="shuffleBtn" title="Shuffle">
+                        <i class="fas fa-random"></i>
+                    </button>
+                    <button class="control-btn prev" id="prevBtn" title="Previous">
+                        <i class="fas fa-step-backward"></i>
+                    </button>
+                    <button class="control-btn play-pause" id="playPauseBtn" title="Play/Pause">
+                        <i class="fas fa-play" id="playIcon"></i>
+                    </button>
+                    <button class="control-btn next" id="nextBtn" title="Next">
+                        <i class="fas fa-step-forward"></i>
+                    </button>
+                    <button class="control-btn repeat" id="repeatBtn" title="Repeat">
+                        <i class="fas fa-redo"></i>
+                    </button>
+                </div>
+
+                <!-- Volume -->
+                <div class="volume-container">
+                    <button class="volume-icon" id="muteBtn">
+                        <i class="fas fa-volume-up" id="volumeIcon"></i>
+                    </button>
+                    <div class="volume-bar" id="volumeBar">
+                        <div class="volume-fill" id="volumeFill"></div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Audio Element -->
+    <audio id="audioPlayer" preload="metadata"></audio>
+
+    <footer class="footer">
+        <p> SonicFlow | CodeAlpha Internship Project</p>
+    </footer>
+
+    <script src="Task4.js"></script>
+</body>
+</html>
